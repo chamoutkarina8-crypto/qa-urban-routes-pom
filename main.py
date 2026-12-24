@@ -72,6 +72,7 @@ class TestUrbanRoutes:
         self.page.set_card_number(data.CARD_NUMBER)
         self.page.set_card_code(data.CARD_CODE)
         self.page.click_add_card_button()
+        self.page.close_payment_modal()
 
         assert self.page.get_payment_method() != ""
 

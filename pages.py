@@ -132,7 +132,15 @@ class UrbanRoutesPage:
     # Helados
     def add_ice_cream(self):
         for i in range(2):
-            self.driver.find_element(*self.ICE_CREAM_PLUS_LOCATOR).click()
+            button = self.driver.find_element(*self.ICE_CREAM_PLUS_LOCATOR)
+            self.driver.execute_script(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                button
+            )
+            WebDriverWait(self.driver, 5).until(
+                EC.element_to_be_clickable(self.ICE_CREAM_PLUS_LOCATOR)
+            )
+            button.click()
 
     def get_ice_cream_count(self):
         return self.driver.find_element(*self.ICE_CREAM_COUNT_LOCATOR).text
